@@ -1,0 +1,8 @@
+{
+  "name": "@wasm-sandbox/e2e-node",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@wasm-sandbox/runtime-contract": "workspace:*"
+  }
+}

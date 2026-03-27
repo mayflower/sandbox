@@ -1,0 +1,8 @@
+{
+  "name": "@wasm-sandbox/e2e-browser",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@wasm-sandbox/runtime-contract": "workspace:*"
+  }
+}

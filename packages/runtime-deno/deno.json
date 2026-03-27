@@ -1,0 +1,10 @@
+{
+  "nodeModulesDir": "auto",
+  "imports": {
+    "pyodide": "npm:pyodide@0.29.3",
+    "@wasm-sandbox/runtime-core": "../runtime-core/src/index.ts",
+    "@wasm-sandbox/runtime-core/shell": "../runtime-core/src/shell.ts",
+    "@wasm-sandbox/runtime-core/python": "../runtime-core/src/python.ts",
+    "@wasm-sandbox/runtime-contract": "../runtime-contract/src/index.ts"
+  }
+}

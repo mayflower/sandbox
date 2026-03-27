@@ -1,0 +1,29 @@
+{
+  "name": "@wasm-sandbox/runtime-core",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    },
+    "./shell": {
+      "import": "./dist/shell.js",
+      "types": "./dist/shell.d.ts"
+    },
+    "./python": {
+      "import": "./dist/python.js",
+      "types": "./dist/python.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts src/shell.ts src/python.ts --format esm --dts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@wasm-sandbox/runtime-contract": "workspace:*",
+    "pyodide": "~0.29.3"
+  }
+}

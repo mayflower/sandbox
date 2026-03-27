@@ -1,0 +1,33 @@
+{
+  "name": "deepagents-wasm-sandbox",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build": "pnpm -r run build",
+    "typecheck": "pnpm -r run typecheck",
+    "test": "vitest run",
+    "test:unit": "vitest run --project unit",
+    "test:e2e:node": "vitest run --project e2e-node",
+    "test:e2e:browser": "pnpm exec playwright test --config tests/e2e-browser/playwright.config.ts",
+    "test:integration:js": "vitest run --project integration-js",
+    "test:integration:python": "python/.venv/bin/python -m pytest tests/integration-python/ -v",
+    "test:js": "pnpm run build && pnpm run typecheck && pnpm run test",
+    "test:python": "python/.venv/bin/python -m pytest tests/integration-python/ -v",
+    "test:all": "pnpm run test:js && pnpm run test:e2e:browser && pnpm run test:python",
+    "ci": "pnpm run build && pnpm run typecheck && pnpm run test && pnpm run test:e2e:browser && pnpm run test:python"
+  },
+  "devDependencies": {
+    "@playwright/test": "~1.50.0",
+    "@types/node": "^25.5.0",
+    "tsup": "~8.3.0",
+    "tsx": "~4.19.0",
+    "typescript": "~5.7.0",
+    "vitest": "~3.0.0"
+  },
+  "dependencies": {
+    "wasmsh-browser": "file:../wasmsh/pkg/nodejs"
+  }
+}

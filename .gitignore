@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+python/.venv/
+
+# Build artifacts
+dist/
+*.tsbuildinfo
+
+# Deno
+packages/runtime-deno/node_modules/
+deno.lock
+
+# Test artifacts
+test-results/
+playwright-report/
+.pytest_cache/
+.benchmarks/
+__pycache__/
+*.pyc
+
+# IDE
+.turbo/
+.vscode/
+.idea/
+
+# OS
+.DS_Store

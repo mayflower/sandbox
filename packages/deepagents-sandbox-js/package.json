@@ -1,0 +1,22 @@
+{
+  "name": "@wasm-sandbox/deepagents-sandbox-js",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@wasm-sandbox/runtime-contract": "workspace:*",
+    "@wasm-sandbox/runtime-core": "workspace:*",
+    "deepagents": "~1.8.5"
+  }
+}

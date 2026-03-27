@@ -1,0 +1,19 @@
+{
+  "name": "@wasm-sandbox/runtime-browser",
+  "version": "0.0.1",
+  "type": "module",
+  "main": "./dist/worker.js",
+  "exports": {
+    ".": {
+      "import": "./dist/worker.js"
+    }
+  },
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@wasm-sandbox/runtime-contract": "workspace:*",
+    "@wasm-sandbox/runtime-core": "workspace:*"
+  }
+}

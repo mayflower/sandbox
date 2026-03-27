@@ -1,0 +1,46 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Worker Test</title>
+  </head>
+  <body>
+    <script type="module">
+      const worker = new Worker("/dist/worker.js", { type: "module" });
+
+      window.__workerResponses = {};
+      window.__workerResponseList = [];
+
+      worker.onmessage = (e) => {
+        const data = e.data;
+        window.__workerResponseList.push(data);
+        if (data && data.id) {
+          window.__workerResponses[data.id] = data;
+        }
+      };
+      worker.onerror = (e) => {
+        window.__workerError = e.message || String(e);
+        console.error("Worker error:", e);
+      };
+
+      window.__sendToWorker = (msg) => {
+        worker.postMessage(msg);
+      };
+
+      window.__waitForResponse = (id, timeoutMs = 30000) => {
+        return new Promise((resolve, reject) => {
+          const start = Date.now();
+          const check = () => {
+            if (window.__workerResponses[id]) {
+              resolve(window.__workerResponses[id]);
+            } else if (Date.now() - start > timeoutMs) {
+              reject(new Error("Timeout waiting for response " + id));
+            } else {
+              setTimeout(check, 50);
+            }
+          };
+          check();
+        });
+      };
+    </script>
+  </body>
+</html>
