@@ -2,6 +2,7 @@
   "name": "deepagents-wasm-sandbox",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "engines": {
     "node": ">=22"
   },
